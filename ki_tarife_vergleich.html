@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude-Tarife im Firmenvergleich</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/Inter-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/FiraSans-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/FiraSans-SemiBold.woff2') format('woff2');
+}
+
+:root{
+  --bg: #1a1a2e;
+  --surface: #24243f;
+  --surface-hover: #2b2b4a;
+  --border: rgba(255,255,255,0.08);
+  --accent: #00b4a6;
+  --accent-soft: rgba(0,180,166,0.14);
+  --warn: #f0a500;
+  --warn-soft: rgba(240,165,0,0.14);
+  --bad: #e05a5a;
+  --bad-soft: rgba(224,90,90,0.14);
+  --text: #f2f2f7;
+  --text-muted: #a8a8bd;
+  --text-faint: #7a7a92;
+  --font-body: 'Inter', 'Fira Sans', sans-serif;
+  --font-head: 'Fira Sans', 'Inter', sans-serif;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(0,180,166,0.08), transparent 45%),
+    radial-gradient(circle at 90% 90%, rgba(0,180,166,0.05), transparent 50%);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.page{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 1.75rem 4rem;
+}
+
+.back-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+.back-link:hover{ color: var(--accent); }
+
+header.page-head{ margin-bottom: 2.2rem; }
+.kicker{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+.kicker::before{
+  content: '';
+  display: inline-block;
+  width: 1.6em;
+  height: 2px;
+  background: var(--accent);
+}
+h1{
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 2.05rem;
+  margin: 0 0 0.7rem 0;
+  letter-spacing: -0.01em;
+}
+.lead{
+  color: var(--text-muted);
+  max-width: 46em;
+  line-height: 1.65;
+  font-size: 1.02rem;
+}
+
+/* Intro-Warnbox */
+.warning-box{
+  margin-top: 1.6rem;
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+  background: rgba(240,165,0,0.06);
+  border: 1px solid rgba(240,165,0,0.3);
+  border-radius: 16px;
+  padding: 1.3em 1.5em;
+  max-width: 52em;
+}
+.warning-box i{ color: var(--warn); font-size: 1.3em; margin-top: 0.1em; flex-shrink: 0; }
+.warning-box p{ margin: 0; line-height: 1.6; color: var(--text); font-size: 0.94rem; }
+.warning-box strong{ color: var(--warn); }
+
+/* Plan-Karten */
+.plan-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+}
+.plan-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.plan-card:hover{ transform: translateY(-4px); border-color: rgba(0,180,166,0.3); }
+.plan-card.highlight{ border-color: rgba(0,180,166,0.45); background: var(--surface-hover); }
+
+.plan-top{ display: flex; align-items: center; justify-content: space-between; gap: 0.6em; }
+.plan-name{ font-family: var(--font-head); font-weight: 600; font-size: 1.25rem; }
+.plan-audience{
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.plan-price{
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.plan-price span{
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  margin-top: 0.2em;
+}
+
+.footnote-box{
+  display: flex;
+  gap: 0.6em;
+  align-items: flex-start;
+  background: rgba(240,165,0,0.06);
+  border: 1px dashed rgba(240,165,0,0.35);
+  border-radius: 10px;
+  padding: 0.7em 0.85em;
+}
+.footnote-box i{ color: var(--warn); font-size: 1em; margin-top: 0.15em; flex-shrink: 0; }
+.footnote-box span{ font-size: 0.78rem; line-height: 1.45; color: var(--text-muted); }
+.footnote-box span strong{ color: var(--warn); }
+
+.plan-section h3{
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.55em 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.plan-section ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.plan-section li{
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+.plan-section li i{ color: var(--accent); margin-top: 0.2em; flex-shrink: 0; font-size: 0.8em; }
+
+.pro-con{
+  margin-top: auto;
+  padding-top: 0.9em;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.pro-con .line{ display: flex; align-items: flex-start; gap: 0.5em; font-size: 0.8rem; line-height: 1.4; }
+.pro-con .line.pro i{ color: var(--accent); }
+.pro-con .line.con i{ color: var(--bad); }
+.pro-con .line span{ color: var(--text-muted); }
+
+/* Vergleichstabelle */
+.table-wrap{
+  margin-top: 2.6rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+table.compare{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  min-width: 620px;
+}
+table.compare th, table.compare td{
+  padding: 0.75em 1em;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+table.compare thead th{
+  background: var(--surface);
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+table.compare thead th:first-child{ color: var(--text-faint); font-weight: 400; }
+table.compare tbody th{
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+table.compare tbody tr:last-child td, table.compare tbody tr:last-child th{ border-bottom: none; }
+table.compare td{ color: var(--text); }
+table.compare i.fa-circle-check{ color: var(--accent); }
+table.compare i.fa-circle-xmark{ color: var(--text-faint); }
+table.compare i.fa-circle-minus{ color: var(--warn); }
+
+/* Empfehlung */
+.recommendation{
+  margin-top: 2.4rem;
+  background: var(--accent-soft);
+  border: 1px solid rgba(0,180,166,0.35);
+  border-radius: 18px;
+  padding: 1.6rem 1.7rem;
+  max-width: 60em;
+}
+.recommendation h3{
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin: 0 0 0.6em 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.recommendation p{ margin: 0 0 0.6em 0; line-height: 1.6; font-size: 0.92rem; color: var(--text); }
+.recommendation p:last-child{ margin-bottom: 0; }
+
+footer.page-footer{
+  margin-top: 3rem;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 860px){
+  .page{ padding: 2.2rem 1.1rem 3rem; }
+  h1{ font-size: 1.6rem; }
+  .plan-grid{ grid-template-columns: 1fr; }
+  body{ font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back-link" href="praesentation_electronxx.html"><i class="fa-solid fa-arrow-left"></i> Zurück zur Präsentation</a>
+
+  <header class="page-head">
+    <span class="kicker"><i class="fa-solid fa-robot"></i> KI-Werkzeuge · Firmensicht</span>
+    <h1>Claude-Tarife im Vergleich — Kosten, Nutzen, Cybersecurity</h1>
+    <p class="lead">
+      Max, Team und Enterprise unterscheiden sich nicht nur im Preis, sondern vor allem darin,
+      wie gut sich Kosten und Datenzugriff auf Firmenebene kontrollieren lassen.
+    </p>
+    <div class="warning-box">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <p>
+        Es gibt genug Beispiele von Firmen, die KI-Tools einfach eingeführt haben, ohne die Nutzung
+        im Blick zu behalten — und bei denen die Kosten anschließend explodiert sind, weil niemand
+        Nutzungslimits, Modellwahl oder Zugriffsrechte gesteuert hat. <strong>Der richtige Tarif und
+        eine klare interne Regelung sind deshalb genauso wichtig wie das Werkzeug selbst.</strong>
+      </p>
+    </div>
+  </header>
+
+  <div class="plan-grid">
+
+    <!-- Max -->
+    <div class="plan-card highlight">
+      <div class="plan-top">
+        <div class="plan-name">Max</div>
+        <span class="plan-audience">Für den Start: nur ich</span>
+      </div>
+      <div class="plan-price">ab 100€/Monat <span>Deutlich mehr Nutzung erlaubt als die kostenlose/kleine Version</span></div>
+
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-coins"></i> Kosten</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Fester monatlicher Preis — keine Überraschungen</li>
+          <li><i class="fa-solid fa-check"></i> Für eine einzelne Person gedacht, nicht für mehrere Mitarbeitende gemeinsam</li>
+        </ul>
+      </div>
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-bolt"></i> Nutzen</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Viel mehr Nutzung erlaubt als in der kleinen Einstiegsversion</li>
+          <li><i class="fa-solid fa-check"></i> Neue Funktionen meist als Erstes verfügbar</li>
+        </ul>
+      </div>
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-shield-halved"></i> Cybersecurity</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Eigene Chats werden nicht zum Trainieren der KI verwendet — solange man das in den Einstellungen nicht aktiv erlaubt</li>
+          <li><i class="fa-solid fa-triangle-exclamation" style="color:var(--warn)"></i> Wichtig: diese Einstellung ("Modell verbessern") von Anfang an ausgeschaltet lassen</li>
+        </ul>
+      </div>
+
+      <div class="pro-con">
+        <div class="line pro"><i class="fa-solid fa-circle-check"></i><span>Bester erster Schritt: sofort startklar, ohne Einrichtungsaufwand — ideal um das Werkzeug erstmal selbst kennenzulernen</span></div>
+        <div class="line con"><i class="fa-solid fa-circle-xmark"></i><span>Nicht gedacht für mehrere Mitarbeitende gleichzeitig</span></div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="plan-card">
+      <div class="plan-top">
+        <div class="plan-name">Team</div>
+        <span class="plan-audience">Schritt 2: ausgewählte Mitarbeitende</span>
+      </div>
+      <div class="plan-price">20€ oder 100€ pro Person/Monat <span>frei wählbar, je Mitarbeiter:in einzeln</span></div>
+
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-coins"></i> Kosten</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Eine gemeinsame Rechnung für die ganze Firma statt Einzelabrechnungen</li>
+          <li><i class="fa-solid fa-check"></i> <span>Pro Person wählbar: <strong>20€</strong> für Gelegenheitsnutzung, <strong>100€</strong> für alle, die wirklich intensiv damit arbeiten</span></li>
+        </ul>
+      </div>
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-bolt"></i> Nutzen</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Einmalige Anmeldung für alle Firmen-Programme (kein zusätzliches Passwort nötig)</li>
+          <li><i class="fa-solid fa-check"></i> Eine zentrale Stelle entscheidet, welche externen Programme angebunden werden dürfen</li>
+        </ul>
+      </div>
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-shield-halved"></i> Cybersecurity</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Chats werden standardmäßig nicht zum Trainieren der KI verwendet</li>
+          <li><i class="fa-solid fa-check"></i> Diese Einstellung lässt sich zusätzlich zentral für die ganze Firma sperren</li>
+          <li><i class="fa-solid fa-xmark" style="color:var(--bad)"></i> Kein automatisches Protokoll "wer hat wann was gemacht" und keine feine Rechtevergabe je Abteilung</li>
+        </ul>
+      </div>
+
+      <div class="pro-con">
+        <div class="line pro"><i class="fa-solid fa-circle-check"></i><span>Guter zweiter Schritt: klare Kostenkontrolle, wenig Verwaltungsaufwand</span></div>
+        <div class="line con"><i class="fa-solid fa-circle-xmark"></i><span>Reicht nicht, wenn später strenge Nachweispflichten gefordert werden</span></div>
+      </div>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="plan-card">
+      <div class="plan-top">
+        <div class="plan-name">Enterprise</div>
+        <span class="plan-audience">Später, bei Bedarf</span>
+      </div>
+      <div class="plan-price">Grundgebühr pro Person <span>+ zusätzliche Kosten nach tatsächlicher Nutzung, individuelles Angebot</span></div>
+
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-coins"></i> Kosten</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Grundgebühr pro Person, plus variable Kosten je nachdem wie viel genutzt wird</li>
+        </ul>
+      </div>
+      <div class="footnote-box" style="margin-top:0;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Anders als bei Max/Team gibt es hier <strong>kein festes Nutzungslimit im Preis enthalten</strong>. Bei intensiver Nutzung — vor allem über die reine Programmierschnittstelle (API) — kann das schnell über den geplanten Rahmen hinauswachsen, wenn niemand die Nutzung aktiv überwacht.</span>
+      </div>
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-bolt"></i> Nutzen</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Alles aus Team, plus zusätzliche Sicherheitswerkzeuge</li>
+          <li><i class="fa-solid fa-check"></i> Vollständige Übersicht über Nutzung und Kosten</li>
+        </ul>
+      </div>
+      <div class="plan-section">
+        <h3><i class="fa-solid fa-shield-halved"></i> Cybersecurity</h3>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Feinste Rechtevergabe: genau festlegen, wer was darf</li>
+          <li><i class="fa-solid fa-check"></i> Vollständiges Protokoll, wer wann was gemacht hat</li>
+          <li><i class="fa-solid fa-check"></i> Eigene Regeln, wie lange Daten gespeichert werden; Zugriff nur von Firmen-Internetadressen aus</li>
+          <li><i class="fa-solid fa-check"></i> Anerkannte Sicherheitszertifizierungen und Datenschutzstandards</li>
+        </ul>
+      </div>
+
+      <div class="pro-con">
+        <div class="line pro"><i class="fa-solid fa-circle-check"></i><span>Umfassendste Sicherheits- und Nachweisfunktionen</span></div>
+        <div class="line con"><i class="fa-solid fa-circle-xmark"></i><span>Kosten nicht gedeckelt — erfordert aktives Kostenmonitoring, sonst Explosionsgefahr</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Merkmal</th>
+          <th>Max</th>
+          <th>Team</th>
+          <th>Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background: rgba(240,165,0,0.05);">
+          <th>Kosten im Preis gedeckelt (kein Explosionsrisiko)</th>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+          <td><i class="fa-solid fa-circle-xmark" style="color:var(--bad)"></i> <span style="color:var(--bad); font-size:0.82em;">Nein — wächst mit Nutzung</span></td>
+        </tr>
+        <tr>
+          <th>Eine Rechnung für alle statt Einzelabrechnung</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Einmal-Anmeldung für alle Programme (SSO)</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Automatische Nutzerverwaltung (SCIM)</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Protokoll: wer hat wann was gemacht</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Feine Rechtevergabe je Abteilung/Person</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Chats trainieren die KI standardmäßig NICHT</th>
+          <td><i class="fa-solid fa-circle-minus"></i> nur wenn man es nicht aktiv erlaubt</td>
+          <td><i class="fa-solid fa-circle-check"></i> Ja, fest</td>
+          <td><i class="fa-solid fa-circle-check"></i> Ja, fest</td>
+        </tr>
+        <tr>
+          <th>Eigene Regeln zur Speicherdauer der Daten</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Zugriff nur von Firmen-Internetadressen aus</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Anerkannte Sicherheits-/Datenschutzzertifikate</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Kosten-Obergrenze pro Team einstellbar</th>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-xmark"></i></td>
+          <td><i class="fa-solid fa-circle-check"></i></td>
+        </tr>
+        <tr>
+          <th>Anzahl Personen</th>
+          <td>1 Person</td>
+          <td>5–150</td>
+          <td>Individuell, meist größer</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="recommendation">
+    <h3><i class="fa-solid fa-route"></i> Vorschlag: Schritt für Schritt statt alles auf einmal</h3>
+    <p>
+      <strong>Schritt 1 — jetzt: Max, nur für Sie persönlich.</strong>
+      Kein Verwaltungsaufwand, sofort startklar. Wichtig dabei: die Einstellung "Modell verbessern"
+      (Chats zum KI-Training verwenden) direkt ausschalten. So lässt sich das Werkzeug erstmal in Ruhe
+      selbst kennenlernen, bevor andere Mitarbeitende einbezogen werden.
+    </p>
+    <p>
+      <strong>Schritt 2 — sobald der Nutzen klar ist: Team, mit ausgewählten Mitarbeitenden.</strong>
+      Eine gemeinsame Rechnung, pro Person frei wählbar zwischen 20€ (für alle, die es gelegentlich nutzen)
+      und 100€ (für alle, die wirklich intensiv damit arbeiten). Training auf Firmendaten ist hier bereits
+      standardmäßig ausgeschaltet.
+    </p>
+    <p>
+      <strong>Enterprise — erst später, bei Bedarf.</strong> Die besten Sicherheitsvorschriften, aber:
+      hier gibt es <em>kein</em> festes Nutzungslimit im Preis wie bei Max/Team — die Kosten können bei
+      viel Nutzung schnell aus dem Ruder laufen, wenn niemand aktiv gegensteuert. Erst sinnvoll, wenn
+      konkrete Sicherheits- oder Nachweispflichten das verlangen (z. B. von Kunden gefordert) oder deutlich
+      mehr Mitarbeitende einbezogen werden sollen.
+    </p>
+  </div>
+
+  <footer class="page-footer">
+    Stand: 12.07.2026 — Preise, Limits und Funktionsumfang können sich ändern; für ein verbindliches Angebot
+    direkt bei Anthropic anfragen.
+  </footer>
+
+</div>
+</body>
+</html>

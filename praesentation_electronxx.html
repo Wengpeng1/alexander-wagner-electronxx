@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Alexander Wagner — Meine Perspektive für ElectronXx</title>
+
+<!-- Reveal.js Core (CDN) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+<!-- Font Awesome (CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+/* ===================================================================
+   Lokale Schriftarten — Inter (variabel) & Fira Sans (statisch)
+   =================================================================== */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/Inter-Variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/FiraSans-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/FiraSans-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/FiraSans-SemiBold.woff2') format('woff2');
+}
+
+/* ===================================================================
+   Design Tokens
+   =================================================================== */
+:root{
+  --bg: #1a1a2e;
+  --bg-alt: #20203a;
+  --surface: #24243f;
+  --surface-hover: #2b2b4a;
+  --border: rgba(255,255,255,0.08);
+  --accent: #00b4a6;
+  --accent-soft: rgba(0,180,166,0.14);
+  --warn: #f0a500;
+  --warn-soft: rgba(240,165,0,0.14);
+  --info: #4a9eff;
+  --info-soft: rgba(74,158,255,0.14);
+  --text: #f2f2f7;
+  --text-muted: #a8a8bd;
+  --text-faint: #7a7a92;
+  --font-body: 'Inter', 'Fira Sans', sans-serif;
+  --font-head: 'Fira Sans', 'Inter', sans-serif;
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  background: var(--bg);
+}
+
+.reveal-viewport{
+  background: var(--bg) !important;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0,180,166,0.07), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(74,158,255,0.05), transparent 50%);
+}
+
+.reveal{
+  font-family: var(--font-body);
+  color: var(--text);
+}
+
+.reveal .slides section{
+  text-align: left;
+  padding: 2rem 3rem;
+  height: 100%;
+}
+
+.reveal .slides section.center-slide{
+  text-align: center;
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4{
+  font-family: var(--font-head);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 0.6em;
+}
+
+.reveal h1{ font-size: 2.6em; }
+.reveal h2{ font-size: 2.15em; }
+.reveal h3{ font-size: 1.35em; }
+
+.reveal p, .reveal li{
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.reveal a{ color: var(--accent); }
+
+/* Eyebrow / Kicker über Slide-Titeln */
+.kicker{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-body);
+  font-size: 0.52em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9em;
+}
+.kicker::before{
+  content: '';
+  display: inline-block;
+  width: 1.6em;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ===================================================================
+   Slide 1 — Titel + Wer bin ich
+   =================================================================== */
+.title-slide{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: 0.4em;
+}
+.title-slide .badge-role{
+  font-family: var(--font-body);
+  font-size: 0.46em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.5em 1.4em;
+  margin-bottom: 1em;
+  background: var(--accent-soft);
+}
+.title-slide h1{
+  font-size: 3.2em;
+  margin: 0.1em 0 0.25em 0;
+}
+.title-slide .subtitle{
+  font-size: 1.35em;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 1.2em;
+}
+.title-slide .divider{
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 0 0 1.4em 0;
+}
+.title-slide .intro-quote{
+  font-size: 0.95em;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-muted);
+  max-width: 34em;
+  line-height: 1.55;
+  margin: 0 0 1.5em 0;
+}
+.title-slide .date{
+  font-size: 0.85em;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+/* ===================================================================
+   Icon-Feature-Grid (Slides 2, 3, 5)
+   =================================================================== */
+.feature-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em 1.4em;
+  margin-top: 1em;
+}
+.feature-grid.single-col{
+  grid-template-columns: 1fr;
+  max-width: 44em;
+}
+.feature-item{
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1em 1.3em;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.feature-item:hover{
+  transform: translateY(-3px);
+  background: var(--surface-hover);
+}
+.feature-item .icon-badge{
+  flex-shrink: 0;
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15em;
+}
+.feature-item .feature-text{
+  font-size: 0.88em;
+  line-height: 1.45;
+  color: var(--text-muted);
+  padding-top: 0.15em;
+}
+.feature-item .feature-text strong{
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.18em;
+  color: var(--text);
+  margin-bottom: 0.25em;
+}
+
+/* ===================================================================
+   Slide 4 — Projekt-Karten
+   =================================================================== */
+.project-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.9em;
+  margin-top: 1.2em;
+}
+.project-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1em 0.9em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.project-card:hover{
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+}
+.project-card .icon-badge{
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+}
+.project-card h3{
+  font-size: 0.98em;
+  margin: 0;
+  line-height: 1.3;
+}
+.project-card p{
+  font-size: 0.76em;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.42;
+  flex-grow: 1;
+}
+.status-badge{
+  align-self: flex-start;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+}
+.status-badge.now{ background: var(--accent-soft); color: var(--accent); }
+.status-badge.soon{ background: var(--warn-soft); color: var(--warn); }
+.status-badge.mid{ background: var(--info-soft); color: var(--info); }
+
+/* ===================================================================
+   Slide 5 — Fußnotiz-Box (KI)
+   =================================================================== */
+.footnote-box{
+  margin-top: 1.4em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 0.9em 1.2em;
+  font-size: 0.85em;
+  color: var(--text-muted);
+  max-width: 48em;
+}
+.footnote-box i{ color: var(--warn); font-size: 1.1em; flex-shrink: 0; }
+
+/* ===================================================================
+   Slide 6 — Zwei Säulen (Zusammenarbeit)
+   =================================================================== */
+.two-columns{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6em;
+  margin-top: 1em;
+}
+.column-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.3em 1.4em;
+}
+.column-card.accent{
+  border-color: rgba(0,180,166,0.35);
+}
+.column-card h3{
+  font-size: 1.05em;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.75em;
+}
+.column-card ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.column-card li{
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55em;
+}
+.column-card li i{
+  color: var(--accent);
+  margin-top: 0.25em;
+  flex-shrink: 0;
+  font-size: 0.85em;
+}
+.column-card li strong{
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.86em;
+  color: var(--text);
+  margin-bottom: 0.15em;
+}
+.column-card li span{
+  display: block;
+  font-size: 0.76em;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ===================================================================
+   Slide 7 — Hardware
+   =================================================================== */
+.lead-line{
+  font-size: 1.05em;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 42em;
+  margin-bottom: 1.2em;
+  line-height: 1.5;
+}
+.hardware-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9em;
+}
+.hardware-item{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2em 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.hardware-item .icon-badge{
+  width: 2.4em;
+  height: 2.4em;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15em;
+  margin-bottom: 0.2em;
+}
+.hardware-item strong{
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.92em;
+  color: var(--text);
+  line-height: 1.35;
+}
+.hardware-item span{
+  display: block;
+  font-size: 0.78em;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+a.cta-button{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1.4em;
+  background: var(--accent);
+  color: #0b1220 !important;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.88em;
+  padding: 0.7em 1.4em;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(0,180,166,0.25);
+}
+.cta-button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,180,166,0.35);
+}
+
+/* ===================================================================
+   Slide 8 — Dienstwagen & Gehalt / Timeline
+   =================================================================== */
+.statement-slide{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+.statement-slide .big-statement{
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 2.1em;
+  max-width: 16em;
+  line-height: 1.35;
+  margin-bottom: 1.4em;
+}
+.statement-slide .big-statement.tight{
+  margin-bottom: 0.5em;
+}
+.statement-slide .supporting-line{
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin-bottom: 1.6em;
+}
+.timeline{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin-top: 0.6em;
+}
+.timeline .step{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.8em;
+  color: var(--text-muted);
+  width: 8em;
+}
+.timeline .dot{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+.timeline .step:last-child .dot{
+  background: var(--accent);
+}
+.timeline .line{
+  height: 2px;
+  width: 3em;
+  background: linear-gradient(90deg, var(--accent), rgba(0,180,166,0.15));
+}
+
+/* ===================================================================
+   Slide 9 — Abschluss
+   =================================================================== */
+.closing-slide .big-statement{
+  font-size: 1.95em;
+  max-width: 18em;
+}
+.closing-slide .contact-line{
+  font-size: 0.88em;
+  color: var(--text-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.closing-slide .contact-line i{ color: var(--accent); }
+
+/* ===================================================================
+   PDF-Export Hinweis-Button
+   =================================================================== */
+.pdf-export-hint{
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  background: rgba(36,36,63,0.85);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  padding: 0.5em 0.9em;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.pdf-export-hint:hover{
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Reveal Chrome: Fortschrittsbalken & Slide-Nummer im Teal-Akzent */
+.reveal .progress{
+  color: var(--accent);
+  height: 4px;
+}
+.reveal .progress span{
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.reveal .controls{
+  color: var(--accent);
+}
+.reveal .slide-number{
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-body);
+  font-size: 0.85em;
+}
+
+/* Subtile Animationen */
+.reveal .slides section .feature-item,
+.reveal .slides section .project-card,
+.reveal .slides section .hardware-item{
+  animation: rise-in 0.5s ease both;
+}
+.reveal .slides section .feature-item:nth-child(2),
+.reveal .slides section .project-card:nth-child(2),
+.reveal .slides section .hardware-item:nth-child(2){ animation-delay: 0.06s; }
+.reveal .slides section .feature-item:nth-child(3),
+.reveal .slides section .project-card:nth-child(3),
+.reveal .slides section .hardware-item:nth-child(3){ animation-delay: 0.12s; }
+.reveal .slides section .feature-item:nth-child(4),
+.reveal .slides section .project-card:nth-child(4),
+.reveal .slides section .hardware-item:nth-child(4){ animation-delay: 0.18s; }
+.reveal .slides section .project-card:nth-child(5),
+.reveal .slides section .hardware-item:nth-child(5){ animation-delay: 0.24s; }
+.reveal .slides section .hardware-item:nth-child(6){ animation-delay: 0.3s; }
+
+@keyframes rise-in{
+  from{ opacity: 0; transform: translateY(10px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============ Slide 1 — Titel + Wer bin ich ============ -->
+    <section class="center-slide">
+      <div class="title-slide">
+        <span class="badge-role"><i class="fa-solid fa-gears"></i>&nbsp; ElectronXx · Vertragsgespräch</span>
+        <h1>Alexander Wagner</h1>
+        <div class="divider"></div>
+        <p class="subtitle">Process Engineer — Meine Perspektive für ElectronXx</p>
+        <p class="intro-quote">
+          „Ich bin kein Akademiker, der alles besser weiß — ich bin jemand, der zuhört,
+          Prozesse versteht, Vertrauen aufbaut und dann gezielt verbessert.“
+        </p>
+        <span class="date"><i class="fa-regular fa-calendar"></i> 14.07.2026</span>
+      </div>
+      <aside class="notes">
+        Kurze Begrüßung, Dank für die Einladung. Danach kurz zu mir — nicht zu viele Details,
+        kurz und klar, auf Nachfragen eingehen.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 2 — Meine Arbeitsweise ============ -->
+    <section>
+      <span class="kicker"><i class="fa-solid fa-compass"></i> Arbeitsweise</span>
+      <h2>Meine Arbeitsweise</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-ear-listen"></i></div>
+          <div class="feature-text">
+            <strong>Erst verstehen, dann handeln</strong>
+            Ich schaue mir Prozesse und Abläufe genau an, bevor ich Vorschläge mache — nicht umgekehrt.
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-handshake"></i></div>
+          <div class="feature-text">
+            <strong>In allen Abteilungen mitarbeiten, Vertrauen aufbauen</strong>
+            Ich will die Menschen hinter den Prozessen kennenlernen, nicht nur die Maschinen — das schafft Vertrauen und bessere Lösungen.
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-comments"></i></div>
+          <div class="feature-text">
+            <strong>Kommunikation auf Augenhöhe</strong>
+            Wenn ich verstehe, warum etwas so gemacht wird, kann ich es besser einordnen und sinnvoll verbessern.
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="feature-text">
+            <strong>Volle Transparenz</strong>
+            Sie erfahren von mir direkt, wie ein Projekt steht — ohne Umwege und ohne Beschönigung.
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Das ist mein Arbeitsstil — nicht nur ein Versprechen, sondern wie ich seit Jahren arbeite.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 3 — Was ich brauche, um zu liefern ============ -->
+    <section>
+      <span class="kicker"><i class="fa-solid fa-key"></i> Rahmenbedingungen</span>
+      <h2>Was ich brauche, um zu liefern</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-user-tie"></i></div>
+          <div class="feature-text">
+            <strong>Ein klarer Vorgesetzter</strong>
+            Wer legt fest, woran ich arbeite, wenn mehrere Projekte gleichzeitig laufen? Ohne klaren Prioritätensetzer springe ich hin und her, und am Ende wird nichts richtig fertig.
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="feature-text">
+            <strong>Vertrauen und Zeit</strong>
+            Ich will Prozesse erst wirklich verstehen, bevor ich etwas verändere. Dafür brauche ich am Anfang etwas Zeit und Vertrauensvorschuss.
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-scale-balanced"></i></div>
+          <div class="feature-text">
+            <strong>Handlungsspielraum</strong>
+            Für kleinere Entscheidungen möchte ich nicht jedes Mal Rückfrage halten müssen. Etwas eigener Spielraum bei Budget oder Priorität macht mich schneller und entlastet Sie.
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-toolbox"></i></div>
+          <div class="feature-text">
+            <strong>Die richtigen Werkzeuge</strong>
+            Ohne die passenden Werkzeuge kann ich die vereinbarten Aufgaben nicht professionell umsetzen. Welche das konkret sind, zeige ich später im Detail.
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        Hier noch nicht konkret auf Hardware eingehen — kommt später auf der Arbeitsmittel-Slide.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 4 — Erste Projekte ============ -->
+    <section>
+      <span class="kicker"><i class="fa-solid fa-rocket"></i> Ausblick</span>
+      <h2>Erste Projekte, die ich bereits sehe</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="icon-badge"><i class="fa-solid fa-chart-column"></i></div>
+          <h3>Excel-Dashboard Produktion</h3>
+          <p>Automatisierung eines manuellen 2-Stunden-Prozesses.</p>
+          <span class="status-badge now">Sofort</span>
+        </div>
+        <div class="project-card">
+          <div class="icon-badge"><i class="fa-solid fa-lightbulb"></i></div>
+          <h3>Schlaue Klaus aktivieren</h3>
+          <p>Läuft aktuell nicht und ist keine Sache von heute auf morgen. Aber ungenutzt ist die Investition verschwendetes Kapital — und für mich zwischendurch echte Produktionsnähe.</p>
+          <span class="status-badge soon">Kurzfristig</span>
+        </div>
+        <div class="project-card">
+          <div class="icon-badge"><i class="fa-solid fa-wrench"></i></div>
+          <h3>Bauteil-Mapping bereinigen</h3>
+          <p>Braucht erst intensive Recherche und Gespräche mit den Beteiligten, um den aktuellen Prozess wirklich zu verstehen. Danach schlage ich mehrere Lösungswege vor.</p>
+          <span class="status-badge soon">Kurzfristig</span>
+        </div>
+        <div class="project-card">
+          <div class="icon-badge"><i class="fa-solid fa-link"></i></div>
+          <h3>Lieferanten-API Anbindung</h3>
+          <p>Ein Projekt, auf das ich mich freue. Braucht etwas Recherche und Arbeit, aber ich habe bereits einen Lösungsansatz im Kopf.</p>
+          <span class="status-badge soon">Kurzfristig</span>
+        </div>
+        <div class="project-card">
+          <div class="icon-badge"><i class="fa-solid fa-calendar-days"></i></div>
+          <h3>Produktionsauslastung planen</h3>
+          <p>Mit Produktionsplanung und Produktionsleiter erarbeiten, woran es aktuell hakt — und eine einheitliche Excel-Tabelle für die Planung aufbauen.</p>
+          <span class="status-badge mid">Mittelfristig</span>
+        </div>
+      </div>
+      <aside class="notes">
+        Das sind nur die ersten fünf — es gibt mehr. Aber ich will erst die Prozesse wirklich
+        kennen, bevor ich weitere Versprechen mache.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 5 — KI: Werkzeug, kein Heiliger Gral ============ -->
+    <section>
+      <span class="kicker"><i class="fa-solid fa-robot"></i> Künstliche Intelligenz</span>
+      <h2>KI: Werkzeug, kein Heiliger Gral</h2>
+      <div class="feature-grid single-col">
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-handshake-angle"></i></div>
+          <div class="feature-text">KI unterstützt — sie ersetzt aktuell keine Menschen und macht auch noch Fehler. Aber darum geht es nicht: Mensch und KI zusammen können bestehende Workflows vereinfachen, ohne Mitarbeitende aus ihrer gewohnten Arbeitsumgebung zu reißen.</div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-sack-dollar"></i></div>
+          <div class="feature-text">KI ist kein Allheilmittel: In den meisten Fällen reicht ein kleines Skript oder Programm, das die Aufgabe zuverlässig übernimmt — ohne dass dafür dauerhaft eine KI mit laufenden API-Kosten im Hintergrund läuft.</div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-shoe-prints"></i></div>
+          <div class="feature-text">Schrittweise Einführung: zuerst kleine Automatisierungen, dann größere Schritte</div>
+        </div>
+        <div class="feature-item">
+          <div class="icon-badge"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="feature-text">Datenschutz von Anfang an: nur datenschutzkonforme Firmen-Accounts, keine sensiblen Produktionsdaten in öffentliche Tools</div>
+        </div>
+      </div>
+      <div class="footnote-box">
+        <i class="fa-solid fa-lock"></i>
+        Cybersecurity und der Umgang mit KI-Fehlern sind eigene Fachgebiete, die wir als Firma gemeinsam klar definieren müssen — das kann ich nicht allein leisten.
+      </div>
+      <a class="cta-button" href="ki_tarife_vergleich.html" target="_blank" rel="noopener">
+        Tarifvergleich Claude <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <aside class="notes">
+        Die Euphorie im Team ist verständlich — aber realistische Erwartungen schützen alle vor Enttäuschungen.
+        Auf Nachfrage zum Tarifvergleich: Team-Tarif als sinnvollster Einstieg für die Firmengröße.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 6 — Zusammenarbeiten auf Augenhöhe ============ -->
+    <section>
+      <span class="kicker"><i class="fa-solid fa-people-arrows"></i> Zusammenarbeit</span>
+      <h2>Zusammenarbeiten auf Augenhöhe</h2>
+      <div class="two-columns">
+        <div class="column-card accent">
+          <h3><i class="fa-solid fa-gift"></i> Was Sie von mir bekommen</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Volle Transparenz über Fortschritte</strong>
+                <span>Sie erfahren direkt von mir, wie ein Projekt läuft — nicht erst wenn etwas fertig oder schiefgelaufen ist.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Ehrlichkeit auch bei Fehlern</strong>
+                <span>Läuft etwas nicht wie geplant, sage ich das offen — lieber eine frühe Korrektur als eine späte Überraschung.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Strukturierte Dokumentation</strong>
+                <span>Jedes Projekt wird nachvollziehbar festgehalten — nicht nur in meinem Kopf.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Ergebnisse, die messbar sind</strong>
+                <span>Klare Vorher-Nachher-Zahlen, damit der Nutzen sichtbar wird, nicht nur gefühlt.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="column-card">
+          <h3><i class="fa-solid fa-heart"></i> Was ich mir wünsche</h3>
+          <ul>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Begründungen statt Anweisungen</strong>
+                <span>Wenn ich verstehe, warum etwas wichtig ist, kann ich es besser umsetzen und aktiv mitdenken.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Einen klaren Prioritätensetzer</strong>
+                <span>Damit klar ist, woran ich arbeite, wenn mehrere Projekte gleichzeitig laufen.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Vertrauen in der Einarbeitungsphase</strong>
+                <span>Die ersten Wochen brauche ich, um Prozesse und Menschen kennenzulernen, bevor ich Ergebnisse liefere.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <strong>Offene Kommunikation auf beiden Seiten</strong>
+                <span>Genau wie ich Fortschritte und Fehler offen zeige, wünsche ich mir das auch andersherum.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        Das ist keine Forderung — das ist eine Einladung zur Zusammenarbeit.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 7 — Was ich brauche, um zu arbeiten ============ -->
+    <section>
+      <span class="kicker"><i class="fa-solid fa-laptop"></i> Arbeitsmittel</span>
+      <h2>Was ich brauche, um zu arbeiten</h2>
+      <p class="lead-line">
+        Um die Aufgaben, die wir besprochen haben, professionell umzusetzen,
+        brauche ich das richtige Werkzeug — als Firmenausstattung.
+      </p>
+      <div class="hardware-grid">
+        <div class="hardware-item">
+          <div class="icon-badge"><i class="fa-solid fa-laptop"></i></div>
+          <strong>Laptop: 15–16", Touch + Stift, 32GB RAM, 1TB SSD, Windows 11 Pro</strong>
+          <span>Damit ich flexibel bin — zwischen Fertigung, Büro und unterwegs. Ein fester Schreibtisch-PC reicht dafür nicht.</span>
+        </div>
+        <div class="hardware-item">
+          <div class="icon-badge"><i class="fa-solid fa-robot"></i></div>
+          <strong>KI-Tool: Firmen-Lizenz (datenschutzkonform)</strong>
+          <span>Für Auswertungen brauche ich ein Tool, das mit Firmendaten arbeiten darf — kein privater Account mit Produktionsdaten.</span>
+        </div>
+        <div class="hardware-item">
+          <div class="icon-badge"><i class="fa-solid fa-file-lines"></i></div>
+          <strong>Dokumentations-Tool: Business-Lizenz</strong>
+          <span>Projekte und Fortschritt brauchen einen strukturierten Ort außerhalb meines Kopfes — nachvollziehbar für Sie und für mich.</span>
+        </div>
+        <div class="hardware-item">
+          <div class="icon-badge"><i class="fa-solid fa-code"></i></div>
+          <strong>Entwicklungsumgebung: VS Code (kostenlos)</strong>
+          <span>Für Skripte und Automatisierungen — kostenlos, aber das Werkzeug, mit dem ich am produktivsten arbeite.</span>
+        </div>
+        <div class="hardware-item">
+          <div class="icon-badge"><i class="fa-solid fa-display"></i></div>
+          <strong>Docking-Station &amp; Monitor</strong>
+          <span>Für den festen Arbeitsplatz vor Ort: ein Handgriff zum Andocken, ein Monitor mit Option auf einen zweiten, sobald der Bedarf da ist.</span>
+        </div>
+        <div class="hardware-item">
+          <div class="icon-badge"><i class="fa-solid fa-keyboard"></i></div>
+          <strong>Tastatur &amp; Maus</strong>
+          <span>Für längeres Arbeiten am Schreibtisch angenehmer als Laptop-Tastatur und Touchpad.</span>
+        </div>
+      </div>
+      <div class="footnote-box">
+        <i class="fa-solid fa-gauge-high"></i>
+        Mit genau diesem Setup habe ich schon erfolgreich gearbeitet — ich weiß, dass ich damit von Anfang
+        an schnell und effektiv bin. Steht die Technik, kann ich direkt mit den Kolleg:innen kommunizieren
+        und meine Arbeit für alle einsehbar festhalten — ohne lange Einarbeitungszeit.
+      </div>
+      <a class="cta-button" href="notebooks_vergleich.html" target="_blank" rel="noopener">
+        Geräteübersicht <i class="fa-solid fa-arrow-right"></i>
+      </a>
+      <aside class="notes">
+        Konkrete Gerätevorschläge habe ich vorbereitet — auf Nachfrage zeigen.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 8 — Dienstwagen & Gehalt ============ -->
+    <section class="center-slide">
+      <div class="statement-slide">
+        <span class="kicker"><i class="fa-solid fa-car-side"></i> Dienstwagen & Gehalt</span>
+        <p class="big-statement tight">„Das will ich mir verdienen — nicht einfordern.“</p>
+        <p class="supporting-line">Ich habe mir bisher alles selbst im Leben erarbeitet.</p>
+        <div class="timeline">
+          <div class="step"><div class="dot"></div>Ankommen</div>
+          <div class="line"></div>
+          <div class="step"><div class="dot"></div>Vertrauen aufbauen</div>
+          <div class="line"></div>
+          <div class="step"><div class="dot"></div>Ergebnisse liefern</div>
+          <div class="line"></div>
+          <div class="step"><div class="dot"></div>Extras folgen</div>
+        </div>
+      </div>
+      <aside class="notes">
+        Das zeigt, wie ich denke — Erfolge werden erarbeitet, nicht vorausgesetzt. Bezieht sich auf
+        Dienstwagen UND Gehaltssteigerung.
+      </aside>
+    </section>
+
+    <!-- ============ Slide 9 — Abschluss ============ -->
+    <section class="center-slide">
+      <div class="statement-slide closing-slide">
+        <p class="big-statement">„Ich bin nicht hier, um zu beeindrucken — ich bin hier, um Ergebnisse zu liefern.“</p>
+        <p class="contact-line">
+          <span><i class="fa-solid fa-user"></i> Alexander Wagner</span>
+          <span>·</span>
+          <span><i class="fa-solid fa-envelope"></i> alexander@wagner.de</span>
+          <span>·</span>
+          <span><i class="fa-regular fa-calendar"></i> 14.07.2026</span>
+        </p>
+      </div>
+      <aside class="notes">
+        Ruhig enden — kein Druck, offen für Fragen.
+      </aside>
+    </section>
+
+  </div>
+</div>
+
+<button class="pdf-export-hint" id="pdfExportBtn" title="Druckansicht öffnen, dann Strg/Cmd+P → Als PDF speichern">
+  <i class="fa-solid fa-file-pdf"></i> PDF-Export
+</button>
+
+<!-- Reveal.js Core + Notes-Plugin (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: true,
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'default',
+    keyboard: true,
+    overview: true,
+    touch: true,
+    width: 1280,
+    height: 720,
+    margin: 0.06,
+    // Reveals natives Scroll-View skaliert das feste 1280x720-Layout nur
+    // proportional herunter (winzige Schrift) — das widerspricht der
+    // Vorgabe "größere Schrift auf Mobile". Daher hier deaktiviert;
+    // das eigentliche Umschalten auf vertikales Scrollen unter 768px
+    // übernimmt die CSS-Media-Query weiter unten.
+    scrollActivationWidth: false,
+    plugins: [ RevealNotes ]
+  });
+
+  document.getElementById('pdfExportBtn').addEventListener('click', function () {
+    var url = new URL(window.location.href);
+    url.searchParams.set('print-pdf', '');
+    window.open(url.toString(), '_blank');
+  });
+</script>
+
+</body>
+</html>
